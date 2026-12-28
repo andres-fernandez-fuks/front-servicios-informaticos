@@ -21,9 +21,6 @@ export const routes: AppRoute[] = [
 
 export function findCurrentRoute(pathname: string) {
   return routes
-    .filter(
-      (route) =>
-        pathname === route.path || pathname.startsWith(`${route.path}/`),
-    )
+    .filter((route) => pathname === route.path || pathname.startsWith(`${route.path}/`))
     .sort((left, right) => right.path.length - left.path.length)[0]
 }

@@ -15,21 +15,15 @@ function renderAt(path: string) {
 
 test("shell routes the dashboard and unknown paths", () => {
   const dashboard = renderAt("/")
-  expect(
-    screen.getByRole("heading", { name: "Dashboard" }),
-  ).toBeInTheDocument()
+  expect(screen.getByRole("heading", { name: "Dashboard" })).toBeInTheDocument()
   expect(document.title).toBe("Dashboard · Admin")
 
   fireEvent.click(screen.getByRole("link", { name: "Dashboard" }))
-  expect(
-    screen.getByRole("heading", { name: "Dashboard" }),
-  ).toBeInTheDocument()
+  expect(screen.getByRole("heading", { name: "Dashboard" })).toBeInTheDocument()
   dashboard.unmount()
 
   renderAt("/missing")
-  expect(
-    screen.getByRole("heading", { name: "Page not found" }),
-  ).toBeInTheDocument()
+  expect(screen.getByRole("heading", { name: "Page not found" })).toBeInTheDocument()
   expect(document.title).toBe("Page not found · Admin")
 })
 

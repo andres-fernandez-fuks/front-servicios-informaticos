@@ -20,9 +20,7 @@ export function AdminLayout() {
             <NavLink
               key={route.path}
               to={route.path}
-              className={({ isActive }) =>
-                isActive ? "nav-link active" : "nav-link"
-              }
+              className={({ isActive }) => (isActive ? "nav-link active" : "nav-link")}
             >
               {route.label}
             </NavLink>

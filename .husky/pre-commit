@@ -10,7 +10,7 @@ else
   exit 1
 fi
 
-if [ ! -f "./node_modules/lint-staged/bin/lint-staged.js" ] || [ ! -f "./node_modules/vitest/vitest.mjs" ]; then
+if [ ! -f "./node_modules/lint-staged/bin/lint-staged.js" ] || [ ! -f "./node_modules/vitest/vitest.mjs" ] || [ ! -f "./node_modules/oxfmt/bin/oxfmt" ]; then
   echo "pre-commit: dependencies are missing. Run npm install."
   exit 1
 fi
