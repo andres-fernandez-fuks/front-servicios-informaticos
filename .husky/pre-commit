@@ -1,0 +1,19 @@
+set -e
+
+node_bin=""
+if command -v node >/dev/null 2>&1; then
+  node_bin="node"
+elif command -v node.exe >/dev/null 2>&1; then
+  node_bin="node.exe"
+else
+  echo "pre-commit: node is not on PATH. Restart the terminal or editor after installing Node.js."
+  exit 1
+fi
+
+if [ ! -f "./node_modules/lint-staged/bin/lint-staged.js" ] || [ ! -f "./node_modules/vitest/vitest.mjs" ]; then
+  echo "pre-commit: dependencies are missing. Run npm install."
+  exit 1
+fi
+
+"$node_bin" "./node_modules/lint-staged/bin/lint-staged.js"
+"$node_bin" "./node_modules/vitest/vitest.mjs" run
