@@ -16,35 +16,3 @@ body {
   min-height: 100vh;
   background: #0f1419;
 }
-
-h1,
-h2,
-p {
-  margin: 0;
-}
-
-.not-found,
-.status-page {
-  max-width: 640px;
-}
-
-.not-found {
-  padding: 48px 24px;
-}
-
-.status-page h1,
-.not-found h1 {
-  font-size: 28px;
-}
-
-.status-page p,
-.not-found p {
-  margin-top: 8px;
-  color: #c5d0dc;
-}
-
-.not-found a {
-  display: inline-block;
-  margin-top: 16px;
-  color: #9ec5ff;
-}

@@ -1,0 +1,20 @@
+.not-found {
+  max-width: 640px;
+  padding: 48px 24px;
+}
+
+.not-found h1 {
+  margin: 0;
+  font-size: 28px;
+}
+
+.not-found p {
+  margin: 8px 0 0;
+  color: #c5d0dc;
+}
+
+.not-found a {
+  display: inline-block;
+  margin-top: 16px;
+  color: #9ec5ff;
+}

@@ -1,0 +1,14 @@
+.error-fallback {
+  max-width: 640px;
+  padding: 48px 24px;
+}
+
+.error-fallback h1 {
+  margin: 0;
+  font-size: 28px;
+}
+
+.error-fallback p {
+  margin: 8px 0 0;
+  color: #c5d0dc;
+}

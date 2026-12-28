@@ -1,30 +1,62 @@
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import { NavLink, Outlet, useLocation } from "react-router"
-import { appName, navigation } from "../config/navigation.ts"
+import { appName, findCurrentRoute, routes } from "../app/routes.tsx"
 import "./AdminLayout.css"
+
+const narrowQuery = "(max-width: 800px)"
 
 export function AdminLayout() {
   const location = useLocation()
-  const [menuOpen, setMenuOpen] = useState(false)
-  const current = navigation.find((item) => item.path === location.pathname)
+  const [menuPath, setMenuPath] = useState<string | null>(null)
+  const [isNarrow, setIsNarrow] = useState(
+    () => window.matchMedia(narrowQuery).matches,
+  )
+  const menuOpen = menuPath === location.pathname
+  const current = findCurrentRoute(location.pathname)
+  const sidebarClosed = isNarrow && !menuOpen
 
-  const closeMenu = () => setMenuOpen(false)
+  const closeMenu = () => setMenuPath(null)
+
+  useEffect(() => {
+    const media = window.matchMedia(narrowQuery)
+    const update = () => setIsNarrow(media.matches)
+    media.addEventListener("change", update)
+    return () => media.removeEventListener("change", update)
+  }, [])
+
+  useEffect(() => {
+    if (!menuOpen) {
+      return
+    }
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        closeMenu()
+      }
+    }
+
+    window.addEventListener("keydown", onKeyDown)
+    return () => window.removeEventListener("keydown", onKeyDown)
+  }, [menuOpen])
 
   return (
     <div className="admin-shell">
-      <aside className={menuOpen ? "sidebar open" : "sidebar"}>
+      <aside
+        className={menuOpen ? "sidebar open" : "sidebar"}
+        hidden={sidebarClosed}
+        inert={sidebarClosed}
+      >
         <p className="brand">{appName}</p>
         <nav id="main-navigation" aria-label="Main">
-          {navigation.map((item) => (
+          {routes.map((route) => (
             <NavLink
-              key={item.path}
-              to={item.path}
+              key={route.path}
+              to={route.path}
               className={({ isActive }) =>
                 isActive ? "nav-link active" : "nav-link"
               }
-              onClick={closeMenu}
             >
-              {item.label}
+              {route.label}
             </NavLink>
           ))}
         </nav>
@@ -44,7 +76,11 @@ export function AdminLayout() {
             className="menu-button"
             aria-expanded={menuOpen}
             aria-controls="main-navigation"
-            onClick={() => setMenuOpen((open) => !open)}
+            onClick={() =>
+              setMenuPath((openPath) =>
+                openPath === location.pathname ? null : location.pathname,
+              )
+            }
           >
             Menu
           </button>

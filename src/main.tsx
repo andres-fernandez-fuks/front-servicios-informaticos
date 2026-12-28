@@ -1,10 +1,19 @@
-import { StrictMode } from 'react'
-import { createRoot } from 'react-dom/client'
-import './index.css'
-import { AppRouter } from './app/router.tsx'
+import { StrictMode } from "react"
+import { createRoot } from "react-dom/client"
+import { ErrorBoundary } from "./app/ErrorBoundary.tsx"
+import { AppRouter } from "./app/router.tsx"
+import "./index.css"
 
-createRoot(document.getElementById('root')!).render(
+const root = document.getElementById("root")
+
+if (!root) {
+  throw new Error("Root element was not found")
+}
+
+createRoot(root).render(
   <StrictMode>
-    <AppRouter />
+    <ErrorBoundary>
+      <AppRouter />
+    </ErrorBoundary>
   </StrictMode>,
 )
