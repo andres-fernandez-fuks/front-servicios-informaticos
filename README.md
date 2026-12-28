@@ -17,7 +17,7 @@ npm run dev
 | ---------------------- | -------------------------------------- |
 | `npm run dev`          | Start the Vite dev server              |
 | `npm run build`        | Typecheck and build for production     |
-| `npm run lint`         | Run Oxlint                             |
+| `npm run lint`         | Run Oxlint, including type-aware rules |
 | `npm run format`       | Format files with Oxfmt                |
 | `npm run format:check` | Check formatting without writing files |
 | `npm run test`         | Run the shell test                     |

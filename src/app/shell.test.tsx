@@ -31,3 +31,9 @@ test("current route matches a nested dashboard path", () => {
   expect(findCurrentRoute("/admin/dashboard/15")?.path).toBe("/admin/dashboard")
   expect(findCurrentRoute("/admin/other")).toBeUndefined()
 })
+
+test("nested dashboard path renders the dashboard", () => {
+  renderAt("/admin/dashboard/15")
+  expect(screen.getByRole("heading", { name: "Dashboard" })).toBeInTheDocument()
+  expect(document.title).toBe("Dashboard · Admin")
+})

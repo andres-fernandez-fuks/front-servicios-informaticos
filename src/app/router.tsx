@@ -9,9 +9,10 @@ export function AppRoutes() {
       <Route path="/" element={<Navigate to={homePath} replace />} />
       <Route path={adminBase} element={<AdminLayout />}>
         <Route index element={<Navigate to={homePath} replace />} />
-        {routes.map((route) => (
-          <Route key={route.path} path={route.path} element={route.element} />
-        ))}
+        {routes.flatMap((route) => [
+          <Route key={route.path} path={route.path} element={route.element} />,
+          <Route key={`${route.path}/*`} path={`${route.path}/*`} element={route.element} />,
+        ])}
       </Route>
       <Route path="*" element={<NotFoundPage />} />
     </Routes>
