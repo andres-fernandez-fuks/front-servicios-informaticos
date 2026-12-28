@@ -21,7 +21,11 @@ export type ApiResult<T> = {
 
 export function readApiBaseUrl() {
   const value = import.meta.env.VITE_API_URL?.trim()
-  return value || defaultApiUrl
+  if (value) {
+    return value
+  }
+
+  return import.meta.env.DEV ? "" : defaultApiUrl
 }
 
 export class ApiClient {
@@ -102,7 +106,9 @@ export class ApiClient {
   }
 
   private buildUrl(path: string, query?: Record<string, QueryValue>) {
-    const url = new URL(path, `${this.baseUrl}/`)
+    const origin =
+      this.baseUrl || (typeof window === "undefined" ? defaultApiUrl : window.location.origin)
+    const url = new URL(path, `${origin}/`)
 
     if (query) {
       for (const [key, value] of Object.entries(query)) {

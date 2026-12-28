@@ -1,7 +1,10 @@
 import { StrictMode } from "react"
 import { createRoot } from "react-dom/client"
+import CssBaseline from "@mui/material/CssBaseline"
+import { ThemeProvider } from "@mui/material/styles"
 import { ErrorBoundary } from "./app/ErrorBoundary.tsx"
 import { AppRouter } from "./app/router.tsx"
+import { theme } from "./theme.ts"
 import "./index.css"
 
 const root = document.getElementById("root")
@@ -12,8 +15,11 @@ if (!root) {
 
 createRoot(root).render(
   <StrictMode>
-    <ErrorBoundary>
-      <AppRouter />
-    </ErrorBoundary>
+    <ThemeProvider theme={theme}>
+      <CssBaseline />
+      <ErrorBoundary>
+        <AppRouter />
+      </ErrorBoundary>
+    </ThemeProvider>
   </StrictMode>,
 )
