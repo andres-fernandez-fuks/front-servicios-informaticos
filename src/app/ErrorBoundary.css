@@ -10,5 +10,5 @@
 
 .error-fallback p {
   margin: 8px 0 0;
-  color: #c5d0dc;
+  color: var(--color-text-muted);
 }

@@ -10,11 +10,11 @@
 
 .not-found p {
   margin: 8px 0 0;
-  color: #c5d0dc;
+  color: var(--color-text-muted);
 }
 
 .not-found a {
   display: inline-block;
   margin-top: 16px;
-  color: #9ec5ff;
+  color: var(--color-link);
 }

@@ -2,6 +2,8 @@ import type { ReactNode } from "react"
 import { DashboardPage } from "../pages/DashboardPage.tsx"
 
 export const appName = "Admin"
+export const adminBase = "/admin"
+export const homePath = "/admin/dashboard"
 
 export type AppRoute = {
   label: string
@@ -12,18 +14,16 @@ export type AppRoute = {
 export const routes: AppRoute[] = [
   {
     label: "Dashboard",
-    path: "/admin/dashboard",
+    path: homePath,
     element: <DashboardPage />,
   },
 ]
 
 export function findCurrentRoute(pathname: string) {
-  return routes.find(
-    (route) =>
-      pathname === route.path || pathname.startsWith(`${route.path}/`),
-  )
-}
-
-export function childPath(path: string) {
-  return path.replace(/^\/admin\/?/, "")
+  return routes
+    .filter(
+      (route) =>
+        pathname === route.path || pathname.startsWith(`${route.path}/`),
+    )
+    .sort((left, right) => right.path.length - left.path.length)[0]
 }
