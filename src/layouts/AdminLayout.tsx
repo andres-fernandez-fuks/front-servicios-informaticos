@@ -1,3 +1,4 @@
+import { useEffect } from "react"
 import { NavLink, Outlet, useLocation } from "react-router"
 import { appName, findCurrentRoute, routes } from "../app/routes.tsx"
 import "./AdminLayout.css"
@@ -5,6 +6,10 @@ import "./AdminLayout.css"
 export function AdminLayout() {
   const location = useLocation()
   const current = findCurrentRoute(location.pathname)
+
+  useEffect(() => {
+    document.title = current ? `${current.label} · ${appName}` : appName
+  }, [current])
 
   return (
     <div className="admin-shell">

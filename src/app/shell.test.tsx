@@ -18,6 +18,7 @@ test("shell routes the dashboard and unknown paths", () => {
   expect(
     screen.getByRole("heading", { name: "Dashboard" }),
   ).toBeInTheDocument()
+  expect(document.title).toBe("Dashboard · Admin")
 
   fireEvent.click(screen.getByRole("link", { name: "Dashboard" }))
   expect(
@@ -29,6 +30,7 @@ test("shell routes the dashboard and unknown paths", () => {
   expect(
     screen.getByRole("heading", { name: "Page not found" }),
   ).toBeInTheDocument()
+  expect(document.title).toBe("Page not found · Admin")
 })
 
 test("current route matches a nested dashboard path", () => {
