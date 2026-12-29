@@ -1,17 +1,7 @@
 :root {
-  --color-bg: #0f1419;
-  --color-surface: #171d25;
-  --color-surface-hover: #243140;
-  --color-border: #2a3441;
-  --color-text: #e7edf4;
-  --color-text-muted: #c5d0dc;
-  --color-link: #9ec5ff;
-  --color-focus: #7cb3ff;
-  --color-on-strong: #ffffff;
-
   font-family: system-ui, "Segoe UI", Roboto, sans-serif;
-  color: var(--color-text);
-  background: var(--color-bg);
+  color: var(--mui-palette-text-primary);
+  background: var(--mui-palette-background-default);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -24,5 +14,5 @@
 body {
   margin: 0;
   min-height: 100vh;
-  background: var(--color-bg);
+  background: var(--mui-palette-background-default);
 }

@@ -4,6 +4,7 @@ import Box from "@mui/material/Box"
 import Paper from "@mui/material/Paper"
 import Stack from "@mui/material/Stack"
 import Typography from "@mui/material/Typography"
+import { useTheme } from "@mui/material/styles"
 import { BarChart } from "@mui/x-charts/BarChart"
 import { LineChart } from "@mui/x-charts/LineChart"
 import { PieChart } from "@mui/x-charts/PieChart"
@@ -23,6 +24,9 @@ type DashboardData = {
 }
 
 export function DashboardPage() {
+  const theme = useTheme()
+  const chart = theme.vars?.palette.chart ?? theme.palette.chart
+  const chartColors = [chart[1], chart[2], chart[3], chart[4]]
   const [data, setData] = useState<DashboardData>({ members: [], books: [], loans: [] })
   const [error, setError] = useState<string | null>(null)
 
@@ -85,6 +89,7 @@ export function DashboardPage() {
                 scaleType: "band",
               },
             ]}
+            colors={[chartColors[0]]}
             series={[
               { data: booksByAuthor.labels.length ? booksByAuthor.values : [0], label: "Books" },
             ]}
@@ -94,6 +99,7 @@ export function DashboardPage() {
           <Typography variant="h6">Loans and sales</Typography>
           <PieChart
             height={280}
+            colors={[chartColors[0], chartColors[1]]}
             series={[
               {
                 data: [
@@ -109,6 +115,7 @@ export function DashboardPage() {
           <LineChart
             height={280}
             xAxis={[{ data: loansByDay.labels, scaleType: "point" }]}
+            colors={[chartColors[2]]}
             series={[{ data: loansByDay.values, label: "Loans" }]}
           />
         </Paper>

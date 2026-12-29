@@ -15,7 +15,7 @@ if (!root) {
 
 createRoot(root).render(
   <StrictMode>
-    <ThemeProvider theme={theme}>
+    <ThemeProvider theme={theme} defaultMode="dark" noSsr>
       <CssBaseline />
       <ErrorBoundary>
         <AppRouter />

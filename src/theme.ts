@@ -1,18 +1,24 @@
 import { createTheme } from "@mui/material/styles"
+import type {} from "@mui/material/themeCssVarsAugmentation"
+import { palettes, type ChartPalette } from "./theme/palette.ts"
+
+declare module "@mui/material/styles" {
+  interface Palette {
+    chart: ChartPalette
+  }
+
+  interface PaletteOptions {
+    chart?: ChartPalette
+  }
+}
 
 export const theme = createTheme({
-  palette: {
-    mode: "dark",
-    primary: { main: "#7cb3ff" },
-    background: {
-      default: "#0f1419",
-      paper: "#171d25",
-    },
-    text: {
-      primary: "#e7edf4",
-      secondary: "#c5d0dc",
-    },
-    divider: "#2a3441",
+  cssVariables: {
+    colorSchemeSelector: "data",
+  },
+  colorSchemes: {
+    light: { palette: palettes.light },
+    dark: { palette: palettes.dark },
   },
   shape: { borderRadius: 8 },
   typography: {

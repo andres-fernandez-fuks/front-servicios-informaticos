@@ -37,7 +37,7 @@ function renderAt(path: string) {
   )
 
   return render(
-    <ThemeProvider theme={theme}>
+    <ThemeProvider theme={theme} defaultMode="dark" noSsr>
       <MemoryRouter initialEntries={[path]}>
         <AppRoutes />
       </MemoryRouter>

@@ -1,5 +1,6 @@
 import { useEffect } from "react"
 import { NavLink, Outlet, useLocation } from "react-router"
+import { ColorModeToggle } from "../components/ColorModeToggle.tsx"
 import { appName, findCurrentRoute, routes } from "../app/routes.tsx"
 import "./AdminLayout.css"
 
@@ -30,6 +31,7 @@ export function AdminLayout() {
       <div className="admin-main">
         <header className="topbar">
           <p className="topbar-title">{current?.label ?? appName}</p>
+          <ColorModeToggle />
         </header>
         <main className="content">
           <Outlet />
