@@ -82,11 +82,12 @@ export function DashboardPage() {
         <Paper className="dashboard-chart">
           <Typography variant="h6">Books by author</Typography>
           <BarChart
-            height={280}
+            height={220}
             xAxis={[
               {
                 data: booksByAuthor.labels.length ? booksByAuthor.labels : ["None"],
                 scaleType: "band",
+                categoryGapRatio: 0.55,
               },
             ]}
             colors={[chartColors[0]]}
@@ -97,26 +98,30 @@ export function DashboardPage() {
         </Paper>
         <Paper className="dashboard-chart">
           <Typography variant="h6">Loans and sales</Typography>
-          <PieChart
-            height={280}
-            colors={[chartColors[0], chartColors[1]]}
-            series={[
-              {
-                data: [
-                  { id: 0, value: loans, label: "Loans" },
-                  { id: 1, value: sales, label: "Sales" },
-                ],
-              },
-            ]}
-          />
+          {loans + sales === 0 ? (
+            <p className="dashboard-empty">No loans yet.</p>
+          ) : (
+            <PieChart
+              height={220}
+              colors={[chartColors[0], chartColors[1]]}
+              series={[
+                {
+                  data: [
+                    { id: 0, value: loans, label: "Loans" },
+                    { id: 1, value: sales, label: "Sales" },
+                  ],
+                },
+              ]}
+            />
+          )}
         </Paper>
         <Paper className="dashboard-chart dashboard-chart-wide">
           <Typography variant="h6">Loans over time</Typography>
           <LineChart
-            height={280}
+            height={220}
             xAxis={[{ data: loansByDay.labels, scaleType: "point" }]}
-            colors={[chartColors[2]]}
-            series={[{ data: loansByDay.values, label: "Loans" }]}
+            colors={[chartColors[1]]}
+            series={[{ data: loansByDay.values, label: "Loans", area: true }]}
           />
         </Paper>
       </Box>
@@ -127,7 +132,7 @@ export function DashboardPage() {
 function StatCard({ label, value }: { label: string; value: number }) {
   return (
     <Paper className="dashboard-stat">
-      <Stack spacing={0.5}>
+      <Stack spacing={0.5} sx={{ alignItems: "center" }}>
         <Typography color="text.secondary">{label}</Typography>
         <Typography variant="h4">{value}</Typography>
       </Stack>

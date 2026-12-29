@@ -34,7 +34,9 @@ export function AdminLayout() {
           <ColorModeToggle />
         </header>
         <main className="content">
-          <Outlet />
+          <div className="content-inner">
+            <Outlet />
+          </div>
         </main>
       </div>
     </div>
