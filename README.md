@@ -6,7 +6,7 @@ Vite + React + TypeScript template. The previous Create React App is in `legacy/
 
 The sidebar has Dashboard, Authors, Books, Members, and Loans. Books and members use the Flask users and books APIs. Authors are catalog names derived from books, with extra names kept in the browser. A loan is a member signing out or buying a book; those records stay in the browser until the API has a loans resource. The dashboard charts books by author, loans versus sales, and loans over the last seven days.
 
-Colors live in `src/theme/palette.ts`. The MUI theme turns those roles into CSS variables, and the shell reads the same variables. Light and dark schemes share the same roles. The top bar can switch modes.
+Colors live in `src/theme/palette.ts`. The MUI theme turns those roles into CSS variables, and the shell reads the same variables. Light and dark schemes share the same roles. The light scheme uses a blue top bar and a white sidebar. The dark scheme uses a navy canvas and a blue sidebar. The top bar can switch modes.
 
 The API client lives in `src/api`. `ApiClient` owns request logic. `usersService` and `booksService` call that client for the versioned `/api/v1` resources. `healthService` calls `/healthz` and `/readyz`. List methods return the JSON array plus pagination metadata from `X-Pagination`. Failed responses throw `ApiError` with the RFC 9457 problem payload when the API sends one.
 

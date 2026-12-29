@@ -40,5 +40,16 @@ test.each(["light", "dark"] as const)(
     expect(
       contrastRatio(palette.primary.contrastText, palette.primary.main),
     ).toBeGreaterThanOrEqual(4.5)
+    expect(contrastRatio(palette.link, palette.background.default)).toBeGreaterThanOrEqual(4.5)
+    expect(contrastRatio(palette.link, palette.background.paper)).toBeGreaterThanOrEqual(4.5)
+    expect(contrastRatio(palette.sidebar.text, palette.sidebar.background)).toBeGreaterThanOrEqual(
+      4.5,
+    )
+    expect(
+      contrastRatio(palette.sidebar.activeText, palette.sidebar.activeBackground),
+    ).toBeGreaterThanOrEqual(4.5)
+    expect(
+      contrastRatio(palette.sidebar.brand, palette.sidebar.brandBackground),
+    ).toBeGreaterThanOrEqual(4.5)
   },
 )

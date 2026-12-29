@@ -16,5 +16,5 @@
 .not-found a {
   display: inline-block;
   margin-top: 16px;
-  color: var(--mui-palette-primary-main);
+  color: var(--mui-palette-link);
 }
